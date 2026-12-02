@@ -1,0 +1,56 @@
+# Exhibit page for: Bookworm: the Russian-language book market
+
+slug = "bookworm"
+title = "Bookworm: the Russian-language book market"
+short = "Scraped 10,000 books, tested hypotheses, predicted genre"
+dek = "Ten thousand books scraped from online libraries, cleaned of broken Cyrillic, tested with statistics and classified by genre from their descriptions."
+year = "2026"
+stamp = "88% correct"
+feature = false
+team = "Team project with Tomiris Bakyt, Tomiris Yerzatkhan and Lailya Mukhambetova. My part: the web scraper and the machine learning models."
+tags = ["BeautifulSoup", "scikit-learn", "Neural network", "Hypothesis tests", "Power BI"]
+
+image = "03-bookworm-russian-book-market/images/key_plot_confusion_matrix.png"
+image_alt = "Confusion matrix of the tuned neural network across four genres"
+
+question = '''
+What patterns hide in a large Russian-language online library: which genres dominate, how book length differs by genre and over time, and can a book's genre be predicted from its description?
+'''
+
+method = '''
+- **Cleaning:** repaired garbled Cyrillic text and numbers stored as text; most books had several genres, so only the first was kept.
+- **Statistics:** t-tests, chi-square tests, ANOVA and proportion tests.
+- **Prediction:** descriptions turned into word-importance scores (TF-IDF) plus numeric features, for the four largest genre groups (4,342 books). Logistic regression as the baseline against a small neural network, both tuned with cross-validation.
+'''
+
+result = '''
+Fantasy and detective fiction dominate, and fantasy books are significantly longer than women's detective novels (ANOVA, p = 0.002). Genre can be read from the description: logistic regression is right **85%** of the time and the neural network **88%**. Fantasy is easiest to spot (94%), romance hardest (80%).
+'''
+
+learned = '''
+Cyrillic text was the main trap: the scraper had to solve encoding problems before any analysis could start. Predicting genre was hard because most books have several genres and I kept only the first. Tuning the number of neurons changed results more than switching to another type of model.
+'''
+
+[[links]]
+text = "Notebook"
+url = "https://github.com/moonicer/ds-portfolio/blob/main/03-bookworm-russian-book-market/bookworm_analysis.ipynb"
+
+[[links]]
+text = "Dataset (CSV)"
+url = "https://github.com/moonicer/ds-portfolio/blob/main/03-bookworm-russian-book-market/data/bookworm_dataset.csv"
+
+[[links]]
+text = "Report (PDF)"
+url = "https://github.com/moonicer/ds-portfolio/blob/main/03-bookworm-russian-book-market/bookworm_report.pdf"
+
+[[data]]
+label = "Source"
+value = "Scraped from [loveread.ec](https://loveread.ec) and [flip.kz](https://www.flip.kz) with requests and BeautifulSoup, pausing between requests to spare the servers."
+
+[[data]]
+label = "One row"
+value = "One book."
+
+[[data]]
+label = "Size"
+value = "10,194 books and 11 variables: title, genre, description, author, publisher, year, ISBN, pages, print run, format and language."

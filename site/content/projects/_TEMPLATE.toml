@@ -1,0 +1,69 @@
+# TEMPLATE for one portfolio project. Files starting with "_" are ignored by the site builder.
+# Easiest way to use it:  python tools/new_project.py "Your project question as a title"
+# That copies this file to NN-your-slug.toml and fills in the paths for you.
+#
+# Text fields accept a little Markdown: **bold**, *italic*, [link text](https://...),
+# lines starting with "- " become a bullet list, and a blank line starts a new paragraph.
+# Write "TODO: something" anywhere to show a red reminder box on the site until you replace it.
+#
+# IMPORTANT (TOML rule): keep all the simple "key = value" lines ABOVE the first [[links]] line.
+# Anything written after a [[...]] header belongs to that link or data row.
+
+slug = "__SLUG__"                  # used in the page address: site/__SLUG__.html
+title = "__TITLE__"                # phrase it as the question the project answers
+short = "TODO: one line for the front-page index"
+dek = "TODO: one or two sentences that make someone want to open the case"
+year = "__YEAR__"
+stamp = "TODO: key number"         # the red stamp on the card, e.g. "AUC 0.91" or "R² 0.84"
+feature = false                    # true = big lead story at the top (use for one project only)
+team = ""                          # for team work: "Team project with A and B. My part: ..."
+tags = ["Python", "pandas"]
+
+image = "__FOLDER__/images/key_plot.png"   # the notebook should save its key plot here
+image_alt = "TODO: describe what the plot shows"
+
+question = '''
+TODO: What did you want to find out? One or two plain sentences.
+'''
+
+method = '''
+TODO: Which models you used and why. Bullets work well:
+
+- **Cleaning:** ...
+- **Model:** ...
+'''
+
+result = '''
+TODO: The answer in 2–3 sentences, with the key numbers in **bold**.
+'''
+
+learned = '''
+TODO: One or two sentences in your own words.
+'''
+
+# Optional results table (delete these lines if you don't need one). First row is the header.
+# table = [
+#   ["Model", "Accuracy", "F1"],
+#   ["Baseline", "0.72", "0.00"],
+#   ["My model", "0.81", "0.64"],
+# ]
+
+[[links]]
+text = "Notebook"
+url = "https://github.com/moonicer/ds-portfolio/blob/main/__FOLDER__/__NOTEBOOK__"
+
+[[links]]
+text = "Data"
+url = "TODO: link to the dataset"
+
+[[data]]
+label = "Source"
+value = "TODO: where the data comes from, with a [link](https://...)"
+
+[[data]]
+label = "One row"
+value = "TODO: what one row of the data is"
+
+[[data]]
+label = "Size"
+value = "TODO: number of rows and variables"

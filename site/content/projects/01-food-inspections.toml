@@ -1,0 +1,54 @@
+# Exhibit page for: Which Chicago food inspections fail?
+
+slug = "food-inspections"
+title = "Which Chicago food inspections fail?"
+short = "Logistic regression on 225,000 health inspections"
+dek = "Logistic regression on 225,000 city health inspections, and why 73% accuracy was not the good news it sounds like."
+year = "2026"
+stamp = "Recall 8%"
+feature = false
+team = ""
+tags = ["Python", "pandas", "scikit-learn", "Logistic regression"]
+
+image = "01-food-inspections-logistic-regression/images/key_plot_confusion_matrix.png"
+image_alt = "Confusion matrix of the logistic regression on test inspections"
+
+question = '''
+Can the reason for an inspection, the restaurant's location and its inspection history predict whether a Chicago food inspection fails?
+'''
+
+method = '''
+**Logistic regression**, because the outcome is yes/no and its coefficients turn into odds ratios that are easy to explain. Features are standardized so coefficients can be compared. A two-feature model is used for interpretation, then the full model, and finally three penalty strengths (C = 0.01, 1 and 100) are compared.
+'''
+
+result = '''
+The full model is right **73.1%** of the time, barely more than the 72.9% you get by always guessing “pass”, and it catches only **8%** of real failures. The clearest signal is why the inspector came: an inspection triggered by a complaint has about **2.2 times the odds** of failing, and a re-inspection about 71% lower odds.
+'''
+
+learned = '''
+Because only about a quarter of inspections fail, accuracy could hardly rise above the “always pass” baseline: class imbalance hides how badly a model finds the rare class. Next I would give failures more weight (class weights, or pos_weight in a neural network) so the model is pushed to catch them.
+'''
+
+[[links]]
+text = "Notebook"
+url = "https://github.com/moonicer/ds-portfolio/blob/main/01-food-inspections-logistic-regression/food_inspections_logistic_regression.ipynb"
+
+[[links]]
+text = "Open in Colab"
+url = "https://colab.research.google.com/github/moonicer/ds-portfolio/blob/main/01-food-inspections-logistic-regression/food_inspections_logistic_regression.ipynb"
+
+[[links]]
+text = "Data: City of Chicago"
+url = "https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5"
+
+[[data]]
+label = "Source"
+value = "City of Chicago open data, [Food Inspections](https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5), downloaded 23 November 2026 (about 350 MB; the notebook downloads it itself)."
+
+[[data]]
+label = "One row"
+value = "One health inspection of a licensed food business on one date."
+
+[[data]]
+label = "Size"
+value = "226,404 inspections with a clear pass or fail (72.9% pass). After cleaning: 225,539 rows and 188 numeric features: coordinates, month, number of earlier inspections and 184 yes/no columns for inspection type, facility type and ZIP code."

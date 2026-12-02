@@ -1,0 +1,60 @@
+# Exhibit page for: Will this borrower default?
+
+slug = "loan-default"
+title = "Will this borrower default?"
+short = "Loan default risk, from model to live API"
+dek = "A LightGBM model that estimates the chance a loan applicant will not repay, packaged as an API that costs nothing while nobody is using it."
+year = "2026"
+stamp = "AUC 0.91"
+feature = true
+team = ""
+tags = ["LightGBM", "FastAPI", "Docker", "AWS Fargate", "MLflow", "GitHub Actions"]
+
+image = "https://img.youtube.com/vi/DINwGvtjVeQ/maxresdefault.jpg"
+image_alt = "Screenshot from the system demo video"
+
+question = '''
+Given an applicant's age, income, employment, credit score and the loan they ask for, how likely are they to default? And can that answer be delivered in a fraction of a second without paying for a server that sits idle?
+'''
+
+method = '''
+A **LightGBM** gradient-boosted tree classifier, a strong standard choice for tables of mixed numeric and categorical data. Experiments and model versions are tracked in MLflow.
+
+The model is served by a **FastAPI** endpoint with a Gradio interface, packaged in Docker and run on **AWS ECS Fargate**. The service scales down to zero tasks when idle, so it costs nothing until someone sends a request. GitHub Actions builds and deploys every change.
+'''
+
+result = '''
+On held-out applications the model reports **94.2% accuracy**, a **ROC-AUC of 0.91** and a precision of 0.87 for the default class: when it flags a borrower as risky, it is right 87% of the time. Each prediction takes under 50 milliseconds, and the system costs $0 per month while idle.
+'''
+
+learned = '''
+Training the model was only half the work. Packaging it in Docker, deploying it on AWS and making it scale to zero taught me what it takes to turn a notebook into a service that other people can actually use, at almost no cost.
+'''
+
+[[links]]
+text = "Code on GitHub"
+url = "https://github.com/moonicer/loan-default-predictor-ml"
+
+[[links]]
+text = "EDA notebook"
+url = "https://github.com/moonicer/loan-default-predictor-ml/blob/main/notebooks/eda.ipynb"
+
+[[links]]
+text = "Demo video"
+url = "https://www.youtube.com/watch?v=DINwGvtjVeQ"
+
+[[links]]
+text = "Data: Kaggle"
+url = "https://www.kaggle.com/datasets/nikhil1e9/loan-default"
+
+[[data]]
+label = "Source"
+value = "[Loan Default Prediction Dataset](https://www.kaggle.com/datasets/nikhil1e9/loan-default) on Kaggle."
+
+[[data]]
+label = "One row"
+value = "One loan application with its known outcome (repaid or defaulted)."
+
+[[data]]
+label = "Size"
+value = "Over 50,000 applications and 15 engineered features: demographic, financial and behavioural, such as age, annual income, employment status, loan amount and credit score."

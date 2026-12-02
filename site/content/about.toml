@@ -1,0 +1,86 @@
+# Skills table and experience list on the front page. Newest experience first.
+
+[[skills]]
+tool = "Python, pandas, NumPy"
+used_for = "Cleaning and reshaping data"
+projects = ["food-inspections", "diamond-prices", "bookworm", "grid-stability"]
+
+[[skills]]
+tool = "scikit-learn"
+used_for = "Regression, classification, cross-validation"
+projects = ["food-inspections", "bookworm"]
+
+[[skills]]
+tool = "statsmodels, SciPy"
+used_for = "Linear models, hypothesis tests"
+projects = ["diamond-prices", "bookworm"]
+
+[[skills]]
+tool = "PyTorch"
+used_for = "Custom neural networks"
+projects = ["grid-stability"]
+
+[[skills]]
+tool = "LightGBM"
+used_for = "Gradient-boosted trees"
+projects = ["loan-default", "grid-stability"]
+
+[[skills]]
+tool = "requests, BeautifulSoup"
+used_for = "Web scraping"
+projects = ["bookworm"]
+
+[[skills]]
+tool = "matplotlib, seaborn, Power BI"
+used_for = "Charts and dashboards"
+projects = ["food-inspections", "diamond-prices", "bookworm", "grid-stability"]
+
+[[skills]]
+tool = "FastAPI, Docker, AWS"
+used_for = "Serving models in production"
+projects = ["loan-default"]
+
+[[skills]]
+tool = "R, SQL, Git"
+used_for = "Coursework, databases, version control"
+projects = []
+
+[[experience]]
+when = "Nov 2026"
+title = "BCC-HUB × MNU FinTech Hackathon"
+text = "Built an AI agent that checks software requirements for gaps and contradictions."
+
+[[experience]]
+when = "Nov 2026"
+title = "Femtech hackathon — Aldi"
+text = "Team app supporting mothers after childbirth; I built the 3D exercises section and reviewed the Kazakh text."
+
+[[experience]]
+when = "Oct 2026"
+title = "Decentrathon 6.0 — Grand Mobile challenge"
+text = "Kazakh localization quality checks; I built the module that detects machine-translated text. [Code](https://github.com/moonicer/machine_trans_suspect)"
+
+[[experience]]
+when = "Jul 2025"
+title = "Udacity — Data Analysis Fundamentals Nanodegree"
+text = "[View certificate](https://www.udacity.com/certificate/e/30041eac-4678-11f0-9a42-cfa2a423b72d)"
+
+[[experience]]
+when = "Jun–Jul 2025"
+title = "Intern, Kyzylorda Hub Foundation"
+text = "Completed courses and project-based assignments during a four-week internship. [View certificate](https://drive.google.com/file/d/1hNdM_C0YCdoIdoPcw9cM8SaatAEPmncE/view)"
+
+[[experience]]
+when = "Mar 2025"
+title = "Product Bee × Tech Orda — 26-week program"
+text = "[View certificate](https://drive.google.com/file/d/1_8I0TuS09DAGsdVMvkeh4M89UCwSTCQB/view)"
+
+[[experience]]
+when = "Verified"
+title = "HackerRank skill certificate"
+text = "[View certificate](https://www.hackerrank.com/certificates/iframe/518201f59ef2)"
+
+[[experience]]
+when = "Now"
+title = "SDU University"
+text = "Statistics and Data Science student."

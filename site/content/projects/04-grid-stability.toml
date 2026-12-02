@@ -1,0 +1,61 @@
+# Exhibit page for: Will the power grid stay stable?
+
+slug = "grid-stability"
+title = "Will the power grid stay stable?"
+short = "A multi-task neural network against LightGBM"
+dek = "One neural network that answers two questions at once about an electrical grid, put up against a strong, simple baseline."
+year = "2026"
+stamp = "AUC 0.994"
+feature = false
+team = ""
+tags = ["PyTorch", "LightGBM", "Multi-task learning"]
+
+image = "04-grid-stability-multitask-network/images/key_plot.png"
+image_alt = "Confusion matrices and ROC curves of the multi-task network and LightGBM"
+
+question = '''
+For a small grid with one power producer and three consumers, can we predict from its settings whether it will become unstable, and how far from stable it is?
+'''
+
+method = '''
+One **neural network with two outputs**, trained together: an “unstable?” prediction and the numeric stability value. Inputs pass through a Fourier-style embedding and three residual blocks; an extra loss term makes the two outputs agree. It is compared with **LightGBM** on a held-out 15% test set.
+'''
+
+result = '''
+Both models classify grids almost perfectly (ROC-AUC 0.994 for the network, 0.993 for LightGBM). LightGBM misses slightly fewer unstable grids (2.3% vs 3.1%) and predicts the stability value far better (R² 0.96 vs 0.81). The network's two outputs agree 99.5% of the time, against 96.1% for two separate LightGBM models.
+'''
+
+learned = '''
+A complex deep learning architecture did not clearly beat a standard gradient boosting model on tabular data, so I now always compare against a simple strong baseline. The multi-task design did bring one real benefit: its two predictions almost never contradict each other.
+'''
+
+# Optional results table: first row is the header
+table = [
+  ["Model", "ROC-AUC", "F1", "Unstable missed", "Stability R²", "Outputs agree"],
+  ["Multi-task network", "0.9935", "0.968", "3.1%", "0.815", "99.5%"],
+  ["LightGBM", "0.9935", "0.969", "2.3%", "0.957", "96.1%"],
+]
+
+[[links]]
+text = "Notebook"
+url = "https://github.com/moonicer/ds-portfolio/blob/main/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"
+
+[[links]]
+text = "Open in Colab"
+url = "https://colab.research.google.com/github/moonicer/ds-portfolio/blob/main/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"
+
+[[links]]
+text = "Data: UCI"
+url = "https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data"
+
+[[data]]
+label = "Source"
+value = "[Electrical Grid Stability Simulated Data](https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data), UCI Machine Learning Repository; downloaded by the notebook."
+
+[[data]]
+label = "One row"
+value = "One simulated four-node grid."
+
+[[data]]
+label = "Size"
+value = "10,000 rows. 12 inputs (reaction times, power produced or consumed, and price elasticity for each participant) plus 8 engineered features; 2 targets: the stability value and the stable/unstable label."

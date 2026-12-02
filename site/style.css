@@ -147,6 +147,7 @@ mark.todo{background:transparent;color:var(--stamp);font:600 14px/1.4 var(--sans
 .result-table td:first-child{white-space:normal}
 .scroll{overflow-x:auto}
 .notes{font-size:20px;line-height:1.5;font-style:italic;border-left:3px solid var(--stamp);padding-left:18px;margin:0}
+.notes p{margin:0 0 .6em}.notes p:last-child{margin-bottom:0}
 .case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:26px 0;font:700 14px/1.3 var(--sans)}
 .case-nav a{padding:10px 0;display:inline-block}
 

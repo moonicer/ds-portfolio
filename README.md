@@ -37,3 +37,17 @@ I'm a Statistics and Data Science student at SDU University (Kazakhstan). I like
 - GitHub: [moonicer](https://github.com/moonicer)
 - LinkedIn: [aizere-d](https://www.linkedin.com/in/aizere-d-8bb7ba32a)
 - Email: aizere1019@gmail.com
+
+## Adding a new project
+Every project page on the website is generated from one small text file in `site/content/projects/`.
+
+1. Create the project from the template (run in the repo folder):
+   ```
+   python tools/new_project.py "Can we predict X from Y?"
+   ```
+   This makes a project folder (`NN-slug/` with `README.md`, `images/`, `data/`), its website file `site/content/projects/NN-slug.toml`, and a row in the table above.
+2. Put your notebook in the new folder and make it save its key plot to `images/key_plot.png`.
+3. Fill in every `TODO` in the `.toml` file and the folder's `README.md`. Unfilled TODOs show as red boxes on the site.
+4. Preview locally with `python site/build.py .` and open `index.html`, or just push: the GitHub Action runs every notebook, rebuilds the site and publishes it.
+
+Experience, certificates and the skills table live in `site/content/about.toml`.
