@@ -95,7 +95,7 @@ PROJECTS = [
     dek="One neural network that answers two questions at once about an electrical grid, put up against a strong, simple baseline.",
     tags=["PyTorch", "LightGBM", "Multi-task learning"], year="2026", team=None,
     img="04-grid-stability-multitask-network/images/key_plot.png",
-    img_alt="Test-set scores of the multi-task network and LightGBM",
+    img_alt="ROC curves and predicted versus actual stability for the multi-task network and LightGBM",
     links=[("Notebook", f"{GH}/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"),
            ("Open in Colab", "https://colab.research.google.com/github/moonicer/ds-portfolio/blob/main/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"),
            ("Data: UCI", "https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data")],

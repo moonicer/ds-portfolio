@@ -1,0 +1,15 @@
+# Everything the portfolio notebooks need. Install with:  pip install -r requirements.txt
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+statsmodels
+plotly
+lightgbm
+torch
+# for running notebooks automatically
+jupyter
+nbconvert
+ipykernel

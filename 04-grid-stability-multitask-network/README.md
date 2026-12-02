@@ -21,7 +21,7 @@ Both models classify grids almost perfectly (ROC-AUC 0.993 each). LightGBM is sl
 | Multi-task network | 0.993 | 0.966 | 3.0% | 0.774 | 99.8% |
 | LightGBM | 0.993 | 0.969 | 2.3% | 0.957 | 96.1% |
 
-![Test-set scores of both models](images/key_plot.png)
+![ROC curves and predicted vs actual stability](images/key_plot.png)
 
 ## What I learned
 A complex deep learning architecture did not beat a well-tuned gradient boosting baseline on tabular data, so it is important to always compare against a simple strong baseline. The multi-task design did bring one real benefit: its two predictions are almost always consistent with each other.
