@@ -29,7 +29,8 @@ img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 
 /* ---------- masthead ---------- */
-.mast{border-bottom:3px double var(--rule);padding:18px 0 10px}
+/* masthead keeps .wrap's side padding */
+.mast{border-bottom:3px double var(--rule);padding-top:18px;padding-bottom:10px}
 .mast-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font:500 13px/1.3 var(--sans);color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:8px}
 .title{font:400 clamp(40px,8.5vw,96px)/1 "UnifrakturMaguntia",var(--serif);text-align:center;margin:14px 0 6px;letter-spacing:.01em}
 .title a{text-decoration:none}

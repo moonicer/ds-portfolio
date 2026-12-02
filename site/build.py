@@ -32,7 +32,7 @@ PROJECTS = [
     method="""<p>A <b>LightGBM</b> gradient-boosted tree classifier, a strong standard choice for tables of mixed numeric and categorical data. Experiments and model versions are tracked in MLflow.</p>
 <p>The model is served by a <b>FastAPI</b> endpoint with a Gradio interface, packaged in Docker and run on <b>AWS ECS Fargate</b>. The service scales down to zero tasks when idle, so it costs nothing until someone sends a request. GitHub Actions builds and deploys every change.</p>""",
     result="""<p>On held-out applications the model reports <b>94.2% accuracy</b>, a <b>ROC-AUC of 0.91</b> and a precision of 0.87 for the default class: when it flags a borrower as risky, it is right 87% of the time. Each prediction takes under 50 milliseconds, and the system costs $0 per month while idle.</p>""",
-    learned='<mark class="todo">Write 1–2 sentences: what did building and deploying this teach you?</mark>'),
+    learned="Training the model was only half the work. Packaging it in Docker, deploying it on AWS and making it scale to zero taught me what it takes to turn a notebook into a service that other people can actually use, at almost no cost."),
 
   dict(slug="food-inspections", letter="B",
     title="Which Chicago food inspections fail?",
@@ -95,7 +95,7 @@ PROJECTS = [
     dek="One neural network that answers two questions at once about an electrical grid, put up against a strong, simple baseline.",
     tags=["PyTorch", "LightGBM", "Multi-task learning"], year="2026", team=None,
     img="04-grid-stability-multitask-network/images/key_plot.png",
-    img_alt="ROC curves and predicted versus actual stability for both models",
+    img_alt="Test-set scores of the multi-task network and LightGBM",
     links=[("Notebook", f"{GH}/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"),
            ("Open in Colab", "https://colab.research.google.com/github/moonicer/ds-portfolio/blob/main/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"),
            ("Data: UCI", "https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data")],
@@ -148,6 +148,10 @@ def head(title, prefix):
 <meta name="description" content="Data science portfolio of Aizere Dauletbayeva: regression, machine learning and data projects.">
 {FONTS}
 <link rel="stylesheet" href="{prefix}site/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' fill='%23efeee9' text-anchor='middle'%3ED%3C/text%3E%3Crect x='8' y='54' width='48' height='3' fill='%23c0182f'/%3E%3C/svg%3E">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="Data science portfolio of Aizere Dauletbayeva: regression, machine learning and deployed models.">
+<meta property="og:type" content="website">
 </head><body>"""
 
 def masthead(prefix):

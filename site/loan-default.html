@@ -5,6 +5,10 @@
 <meta name="description" content="Data science portfolio of Aizere Dauletbayeva: regression, machine learning and data projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' fill='%23efeee9' text-anchor='middle'%3ED%3C/text%3E%3Crect x='8' y='54' width='48' height='3' fill='%23c0182f'/%3E%3C/svg%3E">
+<meta property="og:title" content="Will this borrower default? — Aizere Dauletbayeva">
+<meta property="og:description" content="Data science portfolio of Aizere Dauletbayeva: regression, machine learning and deployed models.">
+<meta property="og:type" content="website">
 </head><body><header class="mast wrap">
 <div class="mast-top"><span>Almaty edition</span><span>Data science portfolio of Aizere Dauletbayeva</span><span>Price: one cup of tea</span></div>
 <p class="title"><a href="../index.html">The Data Dispatch</a></p>
@@ -22,6 +26,6 @@
 <section class="case"><h2><small>The procedure</small>Method</h2><div class="body"><p>A <b>LightGBM</b> gradient-boosted tree classifier, a strong standard choice for tables of mixed numeric and categorical data. Experiments and model versions are tracked in MLflow.</p>
 <p>The model is served by a <b>FastAPI</b> endpoint with a Gradio interface, packaged in Docker and run on <b>AWS ECS Fargate</b>. The service scales down to zero tasks when idle, so it costs nothing until someone sends a request. GitHub Actions builds and deploys every change.</p></div></section>
 <section class="case"><h2><small>The verdict</small>Main result</h2><div class="body"><div class="verdict"><p>On held-out applications the model reports <b>94.2% accuracy</b>, a <b>ROC-AUC of 0.91</b> and a precision of 0.87 for the default class: when it flags a borrower as risky, it is right 87% of the time. Each prediction takes under 50 milliseconds, and the system costs $0 per month while idle.</p></div></div></section>
-<section class="case"><h2><small>Case notes</small>What I learned</h2><div class="body"><p class="notes"><mark class="todo">Write 1–2 sentences: what did building and deploying this teach you?</mark></p></div></section>
+<section class="case"><h2><small>Case notes</small>What I learned</h2><div class="body"><p class="notes">Training the model was only half the work. Packaging it in Docker, deploying it on AWS and making it scale to zero taught me what it takes to turn a notebook into a service that other people can actually use, at almost no cost.</p></div></section>
 <nav class="case-nav" aria-label="Other cases"><a href="grid-stability.html">← Exhibit E: Will the power grid stay stable?</a><a href="../index.html#work">All exhibits</a><a href="food-inspections.html">Exhibit B: Which Chicago food inspections fail? →</a></nav>
 </main><footer class="wrap foot"><span>Case closed. © 2026 Aizere Dauletbayeva.</span><span>Set in Newsreader and Archivo. Hosted for free on GitHub.</span></footer></body></html>
