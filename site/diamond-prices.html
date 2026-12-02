@@ -12,16 +12,16 @@
 </head><body><header class="mast wrap">
 <div class="mast-top"><span>Almaty edition</span><span>Data science portfolio of Aizere Dauletbayeva</span><span>Price: one cup of tea</span></div>
 <p class="title"><a href="../index.html">The Data Dispatch</a></p>
-<nav class="nav" aria-label="Sections"><a href="../index.html#work">The evidence</a><a href="../index.html#skills">Lab report</a><a href="../index.html#record">The record</a><a href="../index.html#contact">Letters</a></nav>
+<nav class="nav" aria-label="Sections"><a href="../index.html#work">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#record">Experience</a><a href="../index.html#contact">Contact</a></nav>
 </header>
 <main class="wrap">
 <section class="case-head">
 <div><p class="kicker">Exhibit C · Case file · 2026</p><h1>What drives diamond prices?</h1><p class="dek">Multiple linear regression on a simulated market where the true answer is known, so the model can be checked against reality.</p>
 
 <div class="btns"><a class="btn solid" href="https://github.com/moonicer/ds-portfolio/blob/main/02-diamond-prices-linear-regression/diamond_prices_linear_regression.ipynb">Notebook</a></div></div>
-<div><div class="shot"><span class="stamp">Confirmed</span><img src="../02-diamond-prices-linear-regression/images/key_plot_residuals.png" alt="Residuals versus fitted price and a normal Q-Q plot of residuals" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'missing',textContent:'This plot appears once the notebook has been run and pushed.'}))"></div></div>
+<div><div class="shot"><span class="stamp">R² 0.84</span><img src="../02-diamond-prices-linear-regression/images/key_plot_residuals.png" alt="Residuals versus fitted price and a normal Q-Q plot of residuals" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'missing',textContent:'This plot appears once the notebook has been run and pushed.'}))"></div></div>
 </section>
-<section class="case"><h2><small>The question</small>What we wanted to find out</h2><div class="body"><p>How much do carat weight, clarity and color each add to a diamond&#x27;s price, and does a straight-line model describe price well?</p></div></section>
+<section class="case"><h2><small>The question</small>What I wanted to find out</h2><div class="body"><p>How much do carat weight, clarity and color each add to a diamond&#x27;s price, and does a straight-line model describe price well?</p></div></section>
 <section class="case"><h2><small>The evidence</small>Data</h2><div class="body"><dl class="facts"><div><dt>Source</dt><dd>A simulated dataset generated inside the notebook (random seed 42). The true price formula is known, so estimates can be checked against it.</dd></div><div><dt>One row</dt><dd>One diamond.</dd></div><div><dt>Size</dt><dd>200 rows and 4 variables: carat weight, clarity score (1–10), color grade (D best to G) and price in US dollars. Ten carat values were removed on purpose and filled with the mean.</dd></div></dl></div></section>
 <section class="case"><h2><small>The procedure</small>Method</h2><div class="body"><p><b>Ordinary least squares</b> regression (statsmodels, checked against scikit-learn). Fit is measured with R², RMSE and MAE; a residuals-versus-fitted plot and a Q-Q plot check constant spread and normal errors. Color enters as dummy variables with grade D as the reference.</p></div></section>
 <section class="case"><h2><small>The verdict</small>Main result</h2><div class="body"><div class="verdict"><p>Carat and clarity alone explain <b>84% of the variation in price</b> (R² = 0.837, typical error about $720). Each extra carat adds about <b>$3,970</b> and each clarity point about <b>$340</b>, close to the true $4,000 and $350. Adding color raises R² to 0.876; grades F and G cost about $690–$800 less than D.</p></div></div></section>

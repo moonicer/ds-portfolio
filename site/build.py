@@ -13,7 +13,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '&family=UnifrakturMaguntia&display=swap" rel="stylesheet">')
 
 PROJECTS = [
-  dict(slug="loan-default", letter="A", feature=True,
+  dict(slug="loan-default", stamp="AUC 0.91", letter="A", feature=True,
     title="Will this borrower default?",
     short="Loan default risk, from model to live API",
     dek="A LightGBM model that estimates the chance a loan applicant will not repay, packaged as an API that costs nothing while nobody is using it.",
@@ -34,7 +34,7 @@ PROJECTS = [
     result="""<p>On held-out applications the model reports <b>94.2% accuracy</b>, a <b>ROC-AUC of 0.91</b> and a precision of 0.87 for the default class: when it flags a borrower as risky, it is right 87% of the time. Each prediction takes under 50 milliseconds, and the system costs $0 per month while idle.</p>""",
     learned="Training the model was only half the work. Packaging it in Docker, deploying it on AWS and making it scale to zero taught me what it takes to turn a notebook into a service that other people can actually use, at almost no cost."),
 
-  dict(slug="food-inspections", letter="B",
+  dict(slug="food-inspections", stamp="Recall 8%", letter="B",
     title="Which Chicago food inspections fail?",
     short="Logistic regression on 225,000 health inspections",
     dek="Logistic regression on 225,000 city health inspections, and why 73% accuracy was not the good news it sounds like.",
@@ -52,7 +52,7 @@ PROJECTS = [
     result="<p>The full model is right <b>73.1%</b> of the time, barely more than the 72.9% you get by always guessing “pass”, and it catches only <b>8%</b> of real failures. The clearest signal is why the inspector came: an inspection triggered by a complaint has about <b>2.2 times the odds</b> of failing, and a re-inspection about 71% lower odds.</p>",
     learned="Because only about a quarter of inspections fail, accuracy could hardly rise above the “always pass” baseline: class imbalance hides how badly a model finds the rare class. Next I would give failures more weight (class weights, or pos_weight in a neural network) so the model is pushed to catch them."),
 
-  dict(slug="diamond-prices", letter="C",
+  dict(slug="diamond-prices", stamp="R\u00b2 0.84", letter="C",
     title="What drives diamond prices?",
     short="Linear regression with diagnostics and dummy variables",
     dek="Multiple linear regression on a simulated market where the true answer is known, so the model can be checked against reality.",
@@ -68,7 +68,7 @@ PROJECTS = [
     result="<p>Carat and clarity alone explain <b>84% of the variation in price</b> (R² = 0.837, typical error about $720). Each extra carat adds about <b>$3,970</b> and each clarity point about <b>$340</b>, close to the true $4,000 and $350. Adding color raises R² to 0.876; grades F and G cost about $690–$800 less than D.</p>",
     learned="The most useful new idea for me was the dummy variable trap: if all four color grades get a column alongside the intercept, the columns add up to the intercept, the model cannot separate their effects, and one grade has to be dropped as the reference."),
 
-  dict(slug="bookworm", letter="D",
+  dict(slug="bookworm", stamp="88% correct", letter="D",
     title="Bookworm: the Russian-language book market",
     short="Scraped 10,000 books, tested hypotheses, predicted genre",
     dek="Ten thousand books scraped from online libraries, cleaned of broken Cyrillic, tested with statistics and classified by genre from their descriptions.",
@@ -89,7 +89,7 @@ PROJECTS = [
     result="<p>Fantasy and detective fiction dominate, and fantasy books are significantly longer than women's detective novels (ANOVA, p = 0.002). Genre can be read from the description: logistic regression is right <b>85%</b> of the time and the neural network <b>88%</b>. Fantasy is easiest to spot (94%), romance hardest (80%).</p>",
     learned="Cyrillic text was the main trap: the scraper had to solve encoding problems before any analysis could start. Predicting genre was hard because most books have several genres and I kept only the first. Tuning the number of neurons changed results more than switching to another type of model."),
 
-  dict(slug="grid-stability", letter="E",
+  dict(slug="grid-stability", stamp="AUC 0.994", letter="E",
     title="Will the power grid stay stable?",
     short="A multi-task neural network against LightGBM",
     dek="One neural network that answers two questions at once about an electrical grid, put up against a strong, simple baseline.",
@@ -134,6 +134,8 @@ LEDGER = [
   ("Now", "SDU University", "Statistics and Data Science student."),
 ]
 
+SCRIPT = '\n<script>\n{\n/* Teletype portrait: the ASCII picture prints line by line, then a few characters flicker like a live wire feed. */\nconst ART={"cols":64,"rows":["                        ,isA5233332X;                           ","                      i2335AAAsX2253hM2i                        ","                    r3h52222252A35333MGSMs                      ","                  ih352553h33HHhMMHGGHHMHSMi                    ","               , i3AA222233hMhMMHHHGGSGGHHGSA                   ","             :s2XX;X2X22hAhHHMh33MHGGGSSGHHMS5                  ","            ,X53X;X2r5X5s3Hh522A225hHGGSGSHHMSr                 ","           ,X53rii2;AXXr5HXsrsssXssX253HSSSHHM2                 ","           X33r;:2ii5rAXGXirrrrrsssrsssAhSGShMhX                ","          i3MX :;X:rrrXh3sirXssrssrrrrrrAHGSH3h5i               ","         :r5A,,,ii;X,sAMssirsssrssssririXMSM#53A5,              ","        ,i;i,,,:;:r;,XM2rsiirssssrssssrrshSHGH2AXX              ","        ;i, ,.,,::i;,XHsrsrriirrrrrrXsiir5GSMG3Ari              ","       :i: :, ,,,;:i,AM23hhh3AssrrrrriiiiAMHHhM2i;              ","       :5XrXr ,,,:;i,3h2AA233h35AsssrrsA3HSSShh5rr:             ","       ,53HhX ,.:,s:;hXrsA22AXA2AXssis2553hMGHh3sri             ","        X2MHs  ,,:r:rhhMSS9&Gh25Assri222MSSSGGhhs;2X.           ","        ;sMSr, ,,;r,X553hhG#Mhh2Asris55G9B99B#M52:5HX           ","        ;rhG:  ,:r,;XXXAAA255552Xirrs53hhMHG##G55irMA           ","        ;rh2: ,,;::s;irssXAA22AXrirrrA55333hMS#MXs;Xr           ","        ;s5X, ,::.5X;;;isXXA22XsrirriX225553hH#S5r;;i           ","        ;iXr  ,,,XH2:;;isXXA25Xri;irrs222225hM##Gs;;;           ","        ;rX: . ,i2GMr;irXXA23hXr;:isir252AA25M9#Gh;;;           ","        rss:  ,;iXHMhAXXXA5hh3rs;:isiis53AA23HB9HG2;;,          ","        Xsr,.,:irXHh35AX2h3522535Xs2A335hh5hM99#GHHs:,          ","        A2X,::;sX23h32XAh52XrrrrrsXrirX23MhM#B#SSHM5i:          ","      .:hG2::;is;;AM352X5553522555552A5hh53#9##GSGM3s;          ","      ,;25M;iir:.,33552XX32X5hHHHGGGGGGM53#9##SG#GHMsi          ","         iSrir:,,i5SAX22AAXsss2hMMMMh333M99#9#SG#GGH2:          ","        :XG5;s:.issh#:.rAXrsXAA23335553G9##9#SSGSSSH3:          ","        ;s55s:,iXihs#G: .irrssXA222223H99#B9#SSHS#GH2;          ","        :;X5A :5;,MAh&2r: ,;isXX52A25M99#99##S#MM#GHs,          ","       .;isr,i3r ,22M&HXsriirrsA2222hS9###9#SSSSH535i,;rX25hhHh5","     . ,i;,,i5X, ;XA#9S5rsXA22255553hG9GSHHGGHGS9Hsr5H#&&&&B9#99","     , :; ,sXii.;XsM9#GMAsXA25335XXA5H2;HMXs33M##HG3AMMMGS##9BB9","     :,;,;XA::;sXi3SG#Gh3rA5255AsrsX3i:,ih5i2H5M#S#&GhG###BB&B&B","    ,::;i2sirA33X5GSS#Hh3Xs35AAriis2i,:ir;h5AG3hS9B9BBSH#BB99BB9","    :,,ii:,:rX5MM#5G#GM525s53Asiiisr,:iA5s;3hHMS##B99&&BS#9BB&&9","    , ,i:,,;;;s2#Mh99Gh2A2sAhAr;;rs,,,sAr5Ar5GHS9#9BB9&&&9#99B&B","  .:, ,r;:;;XM5SGs5&&&9Gh5Ar3Ais2SA ::s;r55h33GS99BB&9B&&&9B#B&B"," .:;: ,X;;:rGH##hH5G&&@@@&B#9999B#;,:ii;523SS3MG9BBB&B99&&9BS#&B"," ::i; isi,;hMS#HGBSM@&&&&&&&&&BS9h,,i;:Ah3M9SHSGS9&&&&B99BBBSG&B","r;,si s5r:A2HH3HSB9S&&&&&&B99#SGHs ,i,rhhhG#9M#9###9BBB9BB9BHS@B","Ari5: Ah;,:i2As5H9B9&&&&BBSHGGHMGr ;i hMr3G#9GHB#9B99BB999@#hB&B","X223 irX,,,,A53:2&#9&&BB9GHMHHHhGs;5A:;r,i2G#BHH##9999#99#h2S9B9","Ah3r A5,,,,X25Hh5999BBBSGHHMhHHhh;,2Ai:.::ss5S&#3MHSGGGG3iA9H9#G",";h3:;5i:,;s2HG55X5SB9SSHHHMMMMHSH2AGMXr: ,:i,;2Mh5HMh5Xi:i9B9BHM"," 33:s;;i.3MiHS#s,r3H#SGGHHMhS#9BBAsH#Mri,,:;;:,:iisXXrsX5SBSBB#H"],"red":[[0,27,34],[1,23,38],[2,21,41],[3,19,24],[3,39,43],[4,17,20],[4,43,44],[5,14,18],[6,13,16],[6,45,46],[7,12,15],[8,11,14],[9,10,13],[28,34,36]],"ramp":" .,:;irsXA253hMHGS#9B&@"};\nconst cv=document.getElementById("ascii"), img=document.getElementById("halftone"), btn=document.getElementById("swap");\nconst ctx=cv.getContext("2d"), rows=ART.rows, R=rows.length, C=ART.cols, ramp=ART.ramp;\nconst red=new Set(); for(const [r,a,b] of ART.red) for(let c=a;c<b;c++) red.add(r*C+c);\nconst still=matchMedia("(prefers-reduced-motion: reduce)").matches;\nlet shown=still?R:0, cur=rows.map(r=>r.split("")), cw=0, ch=0, ox=0, oy=0;\nfunction size(){\n const b=cv.parentElement.getBoundingClientRect(), d=devicePixelRatio||1;\n cv.width=b.width*d; cv.height=b.height*d; cv.style.width=b.width+"px"; cv.style.height=b.height+"px";\n ctx.setTransform(d,0,0,d,0,0);\n ch=Math.min(b.height/R, b.width/C/0.6); cw=ch*0.6;          // monospace glyphs are about 0.6 as wide as tall\n ox=(b.width-cw*C)/2; oy=(b.height-ch*R)/2;\n ctx.font=`700 ${ch}px ui-monospace,Consolas,Menlo,monospace`; ctx.textBaseline="top"; ctx.textAlign="center";\n draw();\n}\nfunction draw(){\n ctx.clearRect(0,0,cv.width,cv.height);\n for(let r=0;r<Math.min(R,Math.ceil(shown));r++) for(let c=0;c<C;c++){\n  const k=cur[r][c]; if(k===" ") continue;\n  ctx.fillStyle=red.has(r*C+c)?"#c0182f":"#151412"; ctx.fillText(k,ox+c*cw+cw/2,oy+r*ch);\n }\n if(shown<R){ctx.fillStyle="#c0182f"; ctx.fillRect(ox+((shown%1)*C|0)*cw, oy+Math.floor(shown)*ch, cw, ch);}\n}\nnew ResizeObserver(size).observe(cv.parentElement);\nif(!still){\n const t0=performance.now(), dur=2200;\n (function type(t){shown=Math.min(R,(t-t0)/dur*R); draw(); if(shown<R) requestAnimationFrame(type);})(t0);\n setInterval(()=>{\n  if(!img.hidden||shown<R||document.hidden) return;\n  for(let n=0;n<18;n++){const r=Math.random()*R|0, c=Math.random()*C|0, o=rows[r][c]; if(o===" ") continue;\n   const i=ramp.indexOf(o); cur[r][c]=ramp[Math.max(1,Math.min(ramp.length-1,i+(Math.random()<.5?-2:2)))];}\n  draw(); setTimeout(()=>{cur=rows.map(x=>x.split("")); draw();},160);\n },500);\n}\nbtn.addEventListener("click",()=>{const toPhoto=img.hidden; img.hidden=!toPhoto; cv.hidden=toPhoto;\n btn.textContent=toPhoto?"Show ASCII":"Show photo"; btn.setAttribute("aria-pressed",String(toPhoto));});\n}\n</script>'
+
 def img_tag(p, prefix):
     src = p["img"] if p.get("img_remote") else prefix + p["img"]
     missing = "This plot appears once the notebook has been run and pushed."
@@ -158,7 +160,7 @@ def masthead(prefix):
     return f"""<header class="mast wrap">
 <div class="mast-top"><span>Almaty edition</span><span>Data science portfolio of Aizere Dauletbayeva</span><span>Price: one cup of tea</span></div>
 <p class="title"><a href="{prefix}index.html">The Data Dispatch</a></p>
-<nav class="nav" aria-label="Sections"><a href="{prefix}index.html#work">The evidence</a><a href="{prefix}index.html#skills">Lab report</a><a href="{prefix}index.html#record">The record</a><a href="{prefix}index.html#contact">Letters</a></nav>
+<nav class="nav" aria-label="Sections"><a href="{prefix}index.html#work">Projects</a><a href="{prefix}index.html#skills">Skills</a><a href="{prefix}index.html#record">Experience</a><a href="{prefix}index.html#contact">Contact</a></nav>
 </header>"""
 
 def footer():
@@ -202,7 +204,7 @@ def index():
                 + (f'<p><em>{E(p["team"])}</em></p>' if p.get("team") else "")
                 + '<ul class="tags">' + "".join(f"<li>{E(t)}</li>" for t in p["tags"]) + "</ul>"
                 f'<p class="more"><a href="site/{p["slug"]}.html">Open the case file →</a></p></div>')
-        shot = f'<div class="shot"><span class="stamp">{"Lead story" if p.get("feature") else "Confirmed"}</span>{img_tag(p, "")}</div>'
+        shot = f'<div class="shot"><span class="stamp">{E(p["stamp"])}</span>{img_tag(p, "")}</div>'
         return f'<article class="{cls}">{shot}{text}</article>'
     idx = "".join(f'<li><a href="site/{p["slug"]}.html">{E(p["title"])}<small>Exhibit {p["letter"]} · {E(p["short"])}</small></a></li>' for p in PROJECTS)
     skills = "".join(f'<tr><td>{E(s)}</td><td>{E(u)}</td><td>' + (", ".join(
@@ -214,19 +216,24 @@ def index():
 <section class="front" aria-label="Front page">
 <div class="lead">
 <p class="kicker">Front page</p>
-<h1>Statistics student finds the signal in <em>messy</em> data</h1>
-<p class="byline">By <b>Aizere Dauletbayeva</b> · Statistics and Data Science, SDU University</p>
-<p class="first">I study Statistics and Data Science at SDU University in Kazakhstan. I like turning messy real-world data, from city health inspections to Cyrillic book catalogues, into clear answers with regression and machine learning.</p>
+<h1>Five models on trial</h1>
+<p class="dek">An Almaty statistics student builds models, then checks whether they are actually right.</p>
+<p class="byline">By <b>Aizere Dauletbayeva</b> \u00b7 Statistics and Data Science, SDU University</p>
+<p class="first">I study Statistics and Data Science at SDU University in Kazakhstan. My cases range from 225,000 Chicago health inspections to 10,000 Russian-language books I scraped myself, and one loan-risk model that now runs as a live API.</p>
 <p>I'm working toward becoming an AI/ML engineer who understands how models work under the hood, and who can tell when a model, or a language model, is wrong.</p>
-<div class="btns"><a class="btn solid" href="#work">Read the evidence</a><a class="btn" href="#contact">Get in touch</a></div>
+<div class="btns"><a class="btn solid" href="#work">See the projects</a><a class="btn" href="#contact">Contact me</a></div>
 </div>
-<figure><div class="plate photo"><img src="site/img/aizere_halftone.png" alt="Halftone newspaper-style portrait of Aizere Dauletbayeva wearing red headphones" width="737" height="921"></div>
-<figcaption>Pictured: the analyst, headphones on, somewhere between a notebook and a deadline.</figcaption></figure>
+<figure><div class="plate photo" id="wire">
+<canvas id="ascii" role="img" aria-label="ASCII-art portrait of Aizere Dauletbayeva wearing red headphones"></canvas>
+<img id="halftone" src="site/img/aizere_halftone.png" alt="Halftone newspaper-style portrait of Aizere Dauletbayeva wearing red headphones" width="737" height="921" hidden>
+<button class="swap" id="swap" type="button" aria-pressed="false">Show photo</button>
+</div>
+<figcaption>Pictured: the analyst, received over the wire, one character at a time.</figcaption></figure>
 <aside class="index" aria-label="In this edition"><h3>In this edition</h3><ol>{idx}</ol></aside>
 </section>
 
 <section class="sec" id="work">
-<p class="kicker">The evidence</p><h2>Five cases, each with question, data, method and verdict</h2>
+<p class="kicker">The evidence</p><h2>Five cases, five verdicts</h2>
 {''.join(card(p) for p in feat)}
 <div class="exhibits">{''.join(card(p) for p in rest)}</div>
 </section>
@@ -247,7 +254,7 @@ def index():
 <div class="letters"><a class="btn solid" href="mailto:aizere1019@gmail.com">Email: aizere1019@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/aizere-d-8bb7ba32a">LinkedIn</a><a class="btn" href="https://github.com/moonicer">GitHub: moonicer</a></div>
 </section>
 </main>
-""" + footer() + "</body></html>"
+""" + footer() + SCRIPT + "</body></html>"
 
 def project(i, p):
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["data"])
@@ -264,9 +271,9 @@ def project(i, p):
 <div><p class="kicker">Exhibit {p["letter"]} · Case file · {p["year"]}</p><h1>{E(p["title"])}</h1><p class="dek">{E(p["dek"])}</p>
 {f'<p class="byline">{E(p["team"])}</p>' if p.get("team") else ""}
 <div class="btns">{links}</div></div>
-<div><div class="shot"><span class="stamp">Confirmed</span>{img_tag(p, "../")}</div></div>
+<div><div class="shot"><span class="stamp">{E(p["stamp"])}</span>{img_tag(p, "../")}</div></div>
 </section>
-<section class="case"><h2><small>The question</small>What we wanted to find out</h2><div class="body"><p>{E(p["question"])}</p></div></section>
+<section class="case"><h2><small>The question</small>What I wanted to find out</h2><div class="body"><p>{E(p["question"])}</p></div></section>
 <section class="case"><h2><small>The evidence</small>Data</h2><div class="body"><dl class="facts">{facts}</dl></div></section>
 <section class="case"><h2><small>The procedure</small>Method</h2><div class="body">{p["method"]}</div></section>
 <section class="case"><h2><small>The verdict</small>Main result</h2><div class="body"><div class="verdict">{p["result"]}{tbl}</div></div></section>
