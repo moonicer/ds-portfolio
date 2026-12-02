@@ -1,0 +1,9 @@
+# Jupyter / Python clutter
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+# OS clutter
+.DS_Store
+Thumbs.db
+# Large raw data that is downloaded by the notebook (GitHub rejects files > 100 MB)
+01-food-inspections-logistic-regression/Food_Inspections.csv
