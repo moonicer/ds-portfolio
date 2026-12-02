@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Chicago food inspections fail? — Aizere Dauletbayeva</title>
+<meta name="description" content="Data science portfolio of Aizere Dauletbayeva: regression, machine learning and data projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/style.css">
+</head><body><header class="mast wrap">
+<div class="mast-top"><span>Almaty edition</span><span>Data science portfolio of Aizere Dauletbayeva</span><span>Price: one cup of tea</span></div>
+<p class="title"><a href="../index.html">The Data Dispatch</a></p>
+<nav class="nav" aria-label="Sections"><a href="../index.html#work">The evidence</a><a href="../index.html#skills">Lab report</a><a href="../index.html#record">The record</a><a href="../index.html#contact">Letters</a></nav>
+</header>
+<main class="wrap">
+<section class="case-head">
+<div><p class="kicker">Exhibit B · Case file · 2026</p><h1>Which Chicago food inspections fail?</h1><p class="dek">Logistic regression on 225,000 city health inspections, and why 73% accuracy was not the good news it sounds like.</p>
+
+<div class="btns"><a class="btn solid" href="https://github.com/moonicer/ds-portfolio/blob/main/01-food-inspections-logistic-regression/food_inspections_logistic_regression.ipynb">Notebook</a><a class="btn" href="https://colab.research.google.com/github/moonicer/ds-portfolio/blob/main/01-food-inspections-logistic-regression/food_inspections_logistic_regression.ipynb">Open in Colab</a><a class="btn" href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">Data: City of Chicago</a></div></div>
+<div><div class="shot"><span class="stamp">Confirmed</span><img src="../01-food-inspections-logistic-regression/images/key_plot_confusion_matrix.png" alt="Confusion matrix of the logistic regression on test inspections" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'missing',textContent:'This plot appears once the notebook has been run and pushed.'}))"></div></div>
+</section>
+<section class="case"><h2><small>The question</small>What we wanted to find out</h2><div class="body"><p>Can the reason for an inspection, the restaurant&#x27;s location and its inspection history predict whether a Chicago food inspection fails?</p></div></section>
+<section class="case"><h2><small>The evidence</small>Data</h2><div class="body"><dl class="facts"><div><dt>Source</dt><dd>City of Chicago open data, <a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">Food Inspections</a>, downloaded 23 November 2026 (about 350 MB; the notebook downloads it itself).</dd></div><div><dt>One row</dt><dd>One health inspection of a licensed food business on one date.</dd></div><div><dt>Size</dt><dd>226,404 inspections with a clear pass or fail (72.9% pass). After cleaning: 225,539 rows and 188 numeric features: coordinates, month, number of earlier inspections and 184 yes/no columns for inspection type, facility type and ZIP code.</dd></div></dl></div></section>
+<section class="case"><h2><small>The procedure</small>Method</h2><div class="body"><p><b>Logistic regression</b>, because the outcome is yes/no and its coefficients turn into odds ratios that are easy to explain. Features are standardized so coefficients can be compared. A two-feature model is used for interpretation, then the full model, and finally three penalty strengths (C = 0.01, 1 and 100) are compared.</p></div></section>
+<section class="case"><h2><small>The verdict</small>Main result</h2><div class="body"><div class="verdict"><p>The full model is right <b>73.1%</b> of the time, barely more than the 72.9% you get by always guessing “pass”, and it catches only <b>8%</b> of real failures. The clearest signal is why the inspector came: an inspection triggered by a complaint has about <b>2.2 times the odds</b> of failing, and a re-inspection about 71% lower odds.</p></div></div></section>
+<section class="case"><h2><small>Case notes</small>What I learned</h2><div class="body"><p class="notes">Because only about a quarter of inspections fail, accuracy could hardly rise above the “always pass” baseline: class imbalance hides how badly a model finds the rare class. Next I would give failures more weight (class weights, or pos_weight in a neural network) so the model is pushed to catch them.</p></div></section>
+<nav class="case-nav" aria-label="Other cases"><a href="loan-default.html">← Exhibit A: Will this borrower default?</a><a href="../index.html#work">All exhibits</a><a href="diamond-prices.html">Exhibit C: What drives diamond prices? →</a></nav>
+</main><footer class="wrap foot"><span>Case closed. © 2026 Aizere Dauletbayeva.</span><span>Set in Newsreader and Archivo. Hosted for free on GitHub.</span></footer></body></html>

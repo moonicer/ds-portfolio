@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookworm: the Russian-language book market — Aizere Dauletbayeva</title>
+<meta name="description" content="Data science portfolio of Aizere Dauletbayeva: regression, machine learning and data projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/style.css">
+</head><body><header class="mast wrap">
+<div class="mast-top"><span>Almaty edition</span><span>Data science portfolio of Aizere Dauletbayeva</span><span>Price: one cup of tea</span></div>
+<p class="title"><a href="../index.html">The Data Dispatch</a></p>
+<nav class="nav" aria-label="Sections"><a href="../index.html#work">The evidence</a><a href="../index.html#skills">Lab report</a><a href="../index.html#record">The record</a><a href="../index.html#contact">Letters</a></nav>
+</header>
+<main class="wrap">
+<section class="case-head">
+<div><p class="kicker">Exhibit D · Case file · 2026</p><h1>Bookworm: the Russian-language book market</h1><p class="dek">Ten thousand books scraped from online libraries, cleaned of broken Cyrillic, tested with statistics and classified by genre from their descriptions.</p>
+<p class="byline">Team project with Tomiris Bakyt, Tomiris Yerzatkhan and Lailya Mukhambetova. My part: the web scraper and the machine learning models.</p>
+<div class="btns"><a class="btn solid" href="https://github.com/moonicer/ds-portfolio/blob/main/03-bookworm-russian-book-market/bookworm_analysis.ipynb">Notebook</a><a class="btn" href="https://github.com/moonicer/ds-portfolio/blob/main/03-bookworm-russian-book-market/data/bookworm_dataset.csv">Dataset (CSV)</a><a class="btn" href="https://github.com/moonicer/ds-portfolio/blob/main/03-bookworm-russian-book-market/bookworm_report.pdf">Report (PDF)</a></div></div>
+<div><div class="shot"><span class="stamp">Confirmed</span><img src="../03-bookworm-russian-book-market/images/key_plot_confusion_matrix.png" alt="Confusion matrix of the tuned neural network across four genres" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'missing',textContent:'This plot appears once the notebook has been run and pushed.'}))"></div></div>
+</section>
+<section class="case"><h2><small>The question</small>What we wanted to find out</h2><div class="body"><p>What patterns hide in a large Russian-language online library: which genres dominate, how book length differs by genre and over time, and can a book&#x27;s genre be predicted from its description?</p></div></section>
+<section class="case"><h2><small>The evidence</small>Data</h2><div class="body"><dl class="facts"><div><dt>Source</dt><dd>Scraped from <a href="https://loveread.ec">loveread.ec</a> and <a href="https://www.flip.kz">flip.kz</a> with requests and BeautifulSoup, pausing between requests to spare the servers.</dd></div><div><dt>One row</dt><dd>One book.</dd></div><div><dt>Size</dt><dd>10,194 books and 11 variables: title, genre, description, author, publisher, year, ISBN, pages, print run, format and language.</dd></div></dl></div></section>
+<section class="case"><h2><small>The procedure</small>Method</h2><div class="body"><ul><li><b>Cleaning:</b> repaired garbled Cyrillic text and numbers stored as text; most books had several genres, so only the first was kept.</li>
+<li><b>Statistics:</b> t-tests, chi-square tests, ANOVA and proportion tests.</li>
+<li><b>Prediction:</b> descriptions turned into word-importance scores (TF-IDF) plus numeric features, for the four largest genre groups (4,342 books). Logistic regression as the baseline against a small neural network, both tuned with cross-validation.</li></ul></div></section>
+<section class="case"><h2><small>The verdict</small>Main result</h2><div class="body"><div class="verdict"><p>Fantasy and detective fiction dominate, and fantasy books are significantly longer than women's detective novels (ANOVA, p = 0.002). Genre can be read from the description: logistic regression is right <b>85%</b> of the time and the neural network <b>88%</b>. Fantasy is easiest to spot (94%), romance hardest (80%).</p></div></div></section>
+<section class="case"><h2><small>Case notes</small>What I learned</h2><div class="body"><p class="notes">Cyrillic text was the main trap: the scraper had to solve encoding problems before any analysis could start. Predicting genre was hard because most books have several genres and I kept only the first. Tuning the number of neurons changed results more than switching to another type of model.</p></div></section>
+<nav class="case-nav" aria-label="Other cases"><a href="diamond-prices.html">← Exhibit C: What drives diamond prices?</a><a href="../index.html#work">All exhibits</a><a href="grid-stability.html">Exhibit E: Will the power grid stay stable? →</a></nav>
+</main><footer class="wrap foot"><span>Case closed. © 2026 Aizere Dauletbayeva.</span><span>Set in Newsreader and Archivo. Hosted for free on GitHub.</span></footer></body></html>
