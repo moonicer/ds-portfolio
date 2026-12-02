@@ -7,3 +7,4 @@ __pycache__/
 Thumbs.db
 # Large raw data that is downloaded by the notebook (GitHub rejects files > 100 MB)
 01-food-inspections-logistic-regression/Food_Inspections.csv
+03-bookworm-russian-book-market/images/_unused/

@@ -1,23 +1,23 @@
 # Which Chicago food inspections fail?
 
 **Notebook:** [food_inspections_logistic_regression.ipynb](food_inspections_logistic_regression.ipynb)
-<!-- TODO after pushing: add an "Open in Colab" badge — the first cell uses wget, which works in Colab -->
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/moonicer/ds-portfolio/blob/main/01-food-inspections-logistic-regression/food_inspections_logistic_regression.ipynb)
 
 ## Question
-Can the type, location and history of a restaurant inspection predict whether it fails?
+Can the type of an inspection, the restaurant's location and its inspection history predict whether a Chicago food inspection fails?
 
 ## Data
-- **Source:** City of Chicago, [Food Inspections](https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5) open data (downloaded 23 Nov 2026). The file is ~350 MB, so it is not stored here; the notebook's first cell downloads it.
+- **Source:** City of Chicago open data, [Food Inspections](https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5), downloaded 23 November 2026. The file is about 350 MB, so it is not stored in this repository; the notebook's first cell downloads it (run it in Google Colab).
 - **One row:** one health inspection of a licensed food business on one date.
-- **Size:** 226,404 inspections with a clear Pass or Fail result; 225,539 after dropping rows with no location or license, with 188 numeric features.
+- **Size:** 226,404 inspections with a clear Pass or Fail result (72.9% pass, 27.1% fail). After dropping 865 rows with no location or license number: 225,539 rows and 188 numeric features (coordinates, month, number of earlier inspections and 184 yes/no indicator columns for inspection type, facility type and ZIP code).
 
 ## Method
-Logistic regression (scikit-learn), because the outcome is yes/no and the coefficients turn into odds ratios that are easy to explain. Features are standardized; the penalty strength C is compared at 0.01, 1 and 100.
+Logistic regression (scikit-learn). The outcome is yes/no, and the coefficients convert into odds ratios that are easy to explain to a non-statistician. Features are standardized so the coefficients are comparable. I first fit a two-feature model to interpret odds ratios, then the full model, and then compared three penalty strengths (C = 0.01, 1 and 100).
 
 ## Main result
-The model reaches 73.1% test accuracy, barely above the 72.9% you get by always predicting "Pass", and it catches only 8% of failures, so these features alone are weak predictors. The clearest effects: a complaint-driven inspection has about 2.2 times the odds of failing, and a re-inspection about 71% lower odds.
+The full model is right 73.1% of the time on new inspections, only slightly better than the 72.9% you would get by always guessing "Pass", and it catches just 8% of real failures. Inspection records alone are weak predictors of failure. The clearest signal is the reason for the visit: an inspection triggered by a complaint has about **2.2 times the odds** of failing, and a re-inspection has about **71% lower odds**.
 
-<!-- TODO: export one key plot to images/ and link it here: ![title](images/key_plot.png) -->
+![Confusion matrix](images/key_plot_confusion_matrix.png)
 
 ## What I learned
-<!-- TODO: 1–2 sentences in your own words -->
+Because only about a quarter of inspections fail, accuracy could hardly rise above the "always pass" baseline: class imbalance hides how badly the model finds the rare class. Next I would give the failure class more weight (class weights, or `pos_weight` in a neural network) so the model is pushed to catch more failures.
