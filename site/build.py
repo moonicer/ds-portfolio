@@ -220,8 +220,8 @@ def index():
 <p>I'm working toward becoming an AI/ML engineer who understands how models work under the hood, and who can tell when a model, or a language model, is wrong.</p>
 <div class="btns"><a class="btn solid" href="#work">Read the evidence</a><a class="btn" href="#contact">Get in touch</a></div>
 </div>
-<figure><div class="plate">{hero_svg()}</div>
-<figcaption>Fig. 1 — Illustration of a logistic curve: the shape behind two of the five cases below, turning evidence into the probability of “yes”.</figcaption></figure>
+<figure><div class="plate photo"><img src="site/img/aizere_halftone.png" alt="Halftone newspaper-style portrait of Aizere Dauletbayeva wearing red headphones" width="737" height="921"></div>
+<figcaption>Pictured: the analyst, headphones on, somewhere between a notebook and a deadline.</figcaption></figure>
 <aside class="index" aria-label="In this edition"><h3>In this edition</h3><ol>{idx}</ol></aside>
 </section>
 
