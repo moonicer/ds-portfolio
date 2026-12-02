@@ -95,7 +95,7 @@ PROJECTS = [
     dek="One neural network that answers two questions at once about an electrical grid, put up against a strong, simple baseline.",
     tags=["PyTorch", "LightGBM", "Multi-task learning"], year="2026", team=None,
     img="04-grid-stability-multitask-network/images/key_plot.png",
-    img_alt="ROC curves and predicted versus actual stability for the multi-task network and LightGBM",
+    img_alt="Confusion matrices and ROC curves of the multi-task network and LightGBM",
     links=[("Notebook", f"{GH}/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"),
            ("Open in Colab", "https://colab.research.google.com/github/moonicer/ds-portfolio/blob/main/04-grid-stability-multitask-network/grid_stability_multitask_network.ipynb"),
            ("Data: UCI", "https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data")],
@@ -104,11 +104,11 @@ PROJECTS = [
           ("One row", "One simulated four-node grid."),
           ("Size", "10,000 rows. 12 inputs (reaction times, power produced or consumed, and price elasticity for each participant) plus 8 engineered features; 2 targets: the stability value and the stable/unstable label.")],
     method="<p>One <b>neural network with two outputs</b>, trained together: an “unstable?” prediction and the numeric stability value. Inputs pass through a Fourier-style embedding and three residual blocks; an extra loss term makes the two outputs agree. It is compared with <b>LightGBM</b> on a held-out 15% test set.</p>",
-    result="<p>Both models classify grids almost perfectly (ROC-AUC 0.993). LightGBM misses slightly fewer unstable grids (2.3% vs 3.0%) and predicts the stability value far better (R² 0.96 vs 0.77). The network's two outputs agree 99.8% of the time, against 96.1% for two separate LightGBM models.</p>",
-    table=[("Model", "ROC-AUC", "F1", "Unstable missed", "Stability R²", "Outputs agree"),
-           ("Multi-task network", "0.993", "0.966", "3.0%", "0.774", "99.8%"),
-           ("LightGBM", "0.993", "0.969", "2.3%", "0.957", "96.1%")],
-    learned="A complex deep learning architecture did not beat a well-tuned gradient boosting model on tabular data, so I now always compare against a simple strong baseline. The multi-task design did bring one real benefit: its two predictions almost never contradict each other."),
+    result="<p>Both models classify grids almost perfectly (ROC-AUC 0.994 for the network, 0.993 for LightGBM). LightGBM misses slightly fewer unstable grids (2.3% vs 3.1%) and predicts the stability value far better (R\u00b2 0.96 vs 0.81). The network's two outputs agree 99.5% of the time, against 96.1% for two separate LightGBM models.</p>",
+    table=[("Model", "ROC-AUC", "F1", "Unstable missed", "Stability R\u00b2", "Outputs agree"),
+           ("Multi-task network", "0.9935", "0.968", "3.1%", "0.815", "99.5%"),
+           ("LightGBM", "0.9935", "0.969", "2.3%", "0.957", "96.1%")],
+    learned="A complex deep learning architecture did not clearly beat a standard gradient boosting model on tabular data, so I now always compare against a simple strong baseline. The multi-task design did bring one real benefit: its two predictions almost never contradict each other."),
 ]
 
 SKILLS = [
